@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: A Brief History of Tea | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #b8860b;
+            --accent-light: #fef5e6;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body { font-family: 'Inter', sans-serif; background: #eef2f9; height: 100vh; overflow: hidden; font-size: 0.8rem; color: #1e2f3c; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 55%; background: #fff; overflow-y: auto; padding: 1.6rem 1.8rem; border-right: 1px solid var(--border-light); }
+        .quiz-section { width: 45%; background: #f8fafd; overflow-y: auto; padding: 1.6rem 1.5rem; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        
+        h1 { font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; color: #8b5a2b; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.7rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 0.5rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin: 0.3rem 0 0.8rem; }
+        .badge-passage { background: #eef2fa; padding: 5px 12px; border-radius: 60px; font-size: 0.65rem; font-weight: 500; color: #2c5a6e; }
+        p { font-family: 'Merriweather', serif; font-size: 0.75rem; line-height: 1.65; margin-bottom: 0.9rem; text-align: justify; }
+        .para-with-drop { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1rem; }
+        .para-label { font-weight: 800; font-size: 0.9rem; background: #eef2f9; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 30px; flex-shrink: 0; color: #8b5a2b; }
+        .para-content { flex: 1; }
+        .drop-slot-passage {
+            background: #f8f9fc;
+            border: 2px dashed #b9c4cf;
+            border-radius: 20px;
+            min-width: 200px;
+            max-width: 100%;
+            text-align: left;
+            padding: 5px 12px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #2c5a6e;
+            display: inline-block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .drop-slot-passage.drag-over { background: #e0f0e8; border-color: #2c9c6e; }
+        .drop-slot-passage.filled { background: #e6f4ea; border: 2px solid #2c9c6e; color: #1f5e3a; cursor: grab; }
+        
+        .quiz-card { background: var(--quiz-bg); border-radius: 22px; margin-bottom: 24px; padding: 1.1rem 1.3rem; box-shadow: var(--card-shadow); border: 1px solid #eef2f8; }
+        .section-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.8rem; color: #1f3e48; border-left: 4px solid var(--accent); padding-left: 10px; }
+        .headings-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: #fefaf0;
+            padding: 12px;
+            border-radius: 28px;
+            border: 1px solid #ffe1b3;
+            min-height: 70px;
+        }
+        .heading-drag {
+            background: white;
+            border: 2px solid #b8860b;
+            border-radius: 40px;
+            padding: 5px 16px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: grab;
+            user-select: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .heading-drag:active { cursor: grabbing; }
+        
+        .people-match-item { display: flex; align-items: flex-start; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
+        .people-statement { flex: 3; font-size: 0.75rem; background: #faf9fe; padding: 6px 12px; border-radius: 18px; line-height: 1.4; }
+        .people-select { width: 210px; padding: 6px 8px; border-radius: 40px; border: 1px solid #cbd5e1; background: white; font-size: 0.7rem; font-weight: 500; cursor: pointer; }
+        
+        .btn-submit { background: #8b5a2b; color: white; border: none; padding: 10px 18px; border-radius: 44px; font-weight: 700; font-size: 0.75rem; cursor: pointer; width: 100%; transition: 0.2s; margin-top: 12px; }
+        .btn-submit:hover { background: #6b3f1c; transform: scale(0.98); }
+        .score-area { background: linear-gradient(105deg, #1f3e48, #17323b); border-radius: 40px; padding: 10px 18px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); }
+        .explanation-box { background: #eef2f9; border-radius: 16px; padding: 10px 14px; font-size: 0.7rem; margin-top: 8px; border-left: 4px solid var(--accent); display: none; line-height: 1.45; }
+        .explanation-box.show { display: block; }
+        @media (max-width: 950px) { body { overflow: auto; height: auto; } .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-leaf"></i> A Brief History of Tea</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - IELTS Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 8 paragraphs (A-H)</span>
+            </div>
+        </div>
+
+        <!-- Paragraph A -->
+        <div class="para-with-drop"><div class="para-label">A</div><div class="para-content"><span class="drop-slot-passage" data-para="1" id="drop-1"></span><p><strong>A.</strong> The story of tea began in ancient China over 5,000 years ago. According to legend, the Emperor Shen Nung was a skilled ruler, creative scientist and patron of the arts. His far‑sighted edicts required, among other things, that all drinking water be boiled as a hygienic precaution. One summer day while visiting a distant region of his realm, he and the court stopped to rest. In accordance with his ruling, the servants began to boil water for the court to drink. Dried leaves from a nearby bush fell into the boiling water, and as the leaves infused the water turned brown. As a scientist, the Emperor was intrigued by the new liquid, drank some, and found it very refreshing. And so, according to legend, tea was created.</p></div></div>
+
+        <!-- Paragraph B -->
+        <div class="para-with-drop"><div class="para-label">B</div><div class="para-content"><span class="drop-slot-passage" data-para="2" id="drop-2"></span><p><strong>B.</strong> Tea consumption spread throughout Chinese culture, reaching into every aspect of the society: The first definitive book was written on tea -- a book clearly reflecting Zen Buddhist philosophy -- 1,200 years ago. The first tea seeds were brought to Japan by a returning Buddhist priest, who had seen the value of tea in enhancing meditation in China. As a result, he is known as the 'Father of Tea' in Japan. Because of this early association, tea in Japan has always been linked with Zen Buddhism. Tea received the Japanese Emperor's support almost instantly and spread rapidly from the royal court and monasteries to other sections of society.</p></div></div>
+
+        <!-- Paragraph C -->
+        <div class="para-with-drop"><div class="para-label">C</div><div class="para-content"><span class="drop-slot-passage" data-para="3" id="drop-3"></span><p><strong>C.</strong> Tea was elevated to an art form in the Japanese tea ceremony, in which supreme importance is given to making tea in the most perfect, most polite, most graceful, most charming manner possible. Such a purity of expression prompted the creation of a particular form of architecture for tea house: duplicating the simplicity of a forest cottage. The cultural/artistic hostesses of Japan, the geishas, began to specialize in the presentation of the tea ceremony. However, as more and more people became involved in the excitement surrounding tea, the purity of the original concept was lost, and for a period the tea ceremony became corrupted, boisterous and highly embellished. Efforts were then made to return to the earlier simplicity, with the result that, in the 15th and 16th centuries, tea was viewed as the ultimate gift. Even warlords paused for tea before battles.</p></div></div>
+
+        <!-- Paragraph D -->
+        <div class="para-with-drop"><div class="para-label">D</div><div class="para-content"><span class="drop-slot-passage" data-para="4" id="drop-4"></span><p><strong>D.</strong> While tea was at this high level of development in parts of Asia, information concerning the then unknown beverage began to filter back to Europe. Earlier traders had mentioned it, but were unclear as to whether tea should be eaten or drunk. The first European to personally encounter tea and write about it was Portuguese -- Portugal, with her technologically advanced navy, had been successful in gaining the first right of trade with China.</p></div></div>
+
+        <!-- Paragraph E -->
+        <div class="para-with-drop"><div class="para-label">E</div><div class="para-content"><span class="drop-slot-passage" data-para="5" id="drop-5"></span><p><strong>E.</strong> Tea finally arrived in Europe in the 16th century, brought to Holland by the country's navy, and becoming very fashionable in the Dutch capital, the Hague. This was due in part to tea being very expensive (over $100 per pound), which immediately made it the domain of the wealthy. Slowly, as the amount of tea imported increased, the price fell, and by 1675 it was available in common food shops throughout Holland.</p></div></div>
+
+        <!-- Paragraph F -->
+        <div class="para-with-drop"><div class="para-label">F</div><div class="para-content"><span class="drop-slot-passage" data-para="6" id="drop-6"></span><p><strong>F.</strong> As the consumption of tea increased dramatically in Dutch society, doctors and university authorities in Holland argued as to its benefits or drawbacks. The public largely ignored the scholarly debate and continued to enjoy their new beverage, though the controversy lasted from 1635 to roughly 1657. Throughout this period, France and Holland led Europe in the use of tea.</p></div></div>
+
+        <!-- Paragraph G -->
+        <div class="para-with-drop"><div class="para-label">G</div><div class="para-content"><span class="drop-slot-passage" data-para="7" id="drop-7"></span><p><strong>G.</strong> As the craze for all things oriental swept through Europe, tea became part of the way of life. Adding milk to the drink was first mentioned in 1680. Around that time, Dutch inns provided the first restaurant service of tea. Innkeepers would furnish guests with a portable tea set complete with a heating unit. The Dutchman would then prepare tea for himself and his friends outside in the inn garden. Tea remained popular in France for only about fifty years, being replaced by a preference for wine, chocolate, and exotic coffees. Tea was introduced into England in 1660 by King Charles II and his Portuguese queen, who were both confirmed tea drinkers. Tea mania swept across England as it had earlier spread throughout France and Holland. By 1708 tea importation had risen to thirteen times the 1699 level. Tea was drunk by all levels of society.</p></div></div>
+
+        <!-- Paragraph H -->
+        <div class="para-with-drop"><div class="para-label">H</div><div class="para-content"><span class="drop-slot-passage" data-para="8" id="drop-8"></span><p><strong>H.</strong> The Russian interest in tea began as early as 1618, when the Chinese embassy in Moscow presented several chests of tea to the Emperor, Czar Alexis. Later in the century, a trade treaty between Russia and China allowed caravans to cross back and forth freely between the two countries. Still, the journey was not easy. The average caravan consisted of 200 to 300 camels, and the 18,000-kilometre trip took over 16 months to complete. Eventually, however, tea became -- as it still is -- one of the most popular drinks in the country.</p></div></div>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ----- HEADINGS (1-10) -----
+    const headingList = [
+        { id: "1", text: "1 Not enough tea to meet demand" },
+        { id: "2", text: "2 Religious objections" },
+        { id: "3", text: "3 in -- and sometimes out of- fashion" },
+        { id: "4", text: "4 A connection between tea and religion" },
+        { id: "5", text: "5 A luxury item" },
+        { id: "6", text: "6 News of tea reaches another continent" },
+        { id: "7", text: "7 Is tea a good or bad thing?" },
+        { id: "8", text: "8 A chance discovery" },
+        { id: "9", text: "9 Tea-making as a ritual" },
+        { id: "10", text: "10 Difficulties in importing tea" }
+    ];
+    // correct heading for each paragraph (1:A,2:B ... 8:H)
+    const correctHeadingMap = { q1: "8", q2: "4", q3: "9", q4: "6", q5: "5", q6: "7", q7: "3", q8: "10" };
+    
+    // ----- COUNTRY MATCHING (Q9-Q13) -----
+    // Countries list: A China, B Japan, C Portugal, D Holland, E France, F England, G Russia
+    const countryOptions = [
+        { code: "A", name: "China" },
+        { code: "B", name: "Japan" },
+        { code: "C", name: "Portugal" },
+        { code: "D", name: "Holland" },
+        { code: "E", name: "France" },
+        { code: "F", name: "England" },
+        { code: "G", name: "Russia" }
+    ];
+    const correctCountryMap = { q9: "D", q10: "E", q11: "B", q12: "G", q13: "A" };
+    
+    // user answers storage
+    let user = {
+        q1: "", q2: "", q3: "", q4: "", q5: "", q6: "", q7: "", q8: "",
+        q9: "", q10: "", q11: "", q12: "", q13: ""
+    };
+    let submitted = false;
+    let dragHeadingId = null;
+
+    // Helper: get heading full text by id
+    function getHeadingText(id) {
+        const found = headingList.find(h => h.id === id);
+        return found ? found.text : id;
+    }
+
+    // Explanations
+    function getHeadingExplanation(paraNum, userHeadingId) {
+        const correctId = correctHeadingMap[`q${paraNum}`];
+        let reason = "";
+        switch(paraNum) {
+            case 1: reason = "Paragraph A describes the accidental discovery of tea by Emperor Shen Nung when leaves fell into boiling water → 'A chance discovery' (8)."; break;
+            case 2: reason = "Paragraph B explains how tea spread to Japan and became linked with Zen Buddhism → 'A connection between tea and religion' (4)."; break;
+            case 3: reason = "Paragraph C focuses on the Japanese tea ceremony, tea houses, and ritualised presentation → 'Tea-making as a ritual' (9)."; break;
+            case 4: reason = "Paragraph D tells how information about tea reached Europe and the Portuguese first encountered it → 'News of tea reaches another continent' (6)."; break;
+            case 5: reason = "Paragraph E describes tea arriving in Holland, very expensive, only for the wealthy → 'A luxury item' (5)."; break;
+            case 6: reason = "Paragraph F: doctors debated tea's benefits/harms, but public ignored → 'Is tea a good or bad thing?' (7)."; break;
+            case 7: reason = "Paragraph G: tea mania, replaced in France by other drinks, then fashionable in England → 'in -- and sometimes out of- fashion' (3)."; break;
+            case 8: reason = "Paragraph H: caravans with camels, long difficult journey to Russia → 'Difficulties in importing tea' (10)."; break;
+            default: reason = "Refer to paragraph content.";
+        }
+        const userText = userHeadingId ? getHeadingText(userHeadingId) : "(none)";
+        const correctText = getHeadingText(correctId);
+        return `<strong>${userHeadingId === correctId ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your heading: ${userText}<br>Correct heading: ${correctText}<br><br>📖 Explanation: ${reason}`;
+    }
+
+    function getCountryExplanation(qNum, selectedCode) {
+        const correctCode = correctCountryMap[`q${qNum}`];
+        let statement = "", detail = "";
+        if (qNum === 9) { statement = "Claims that tea might be harmful and failed to affect its popularity."; detail = "Paragraph F: doctors and university authorities in Holland argued benefits vs drawbacks, but the public largely ignored the debate → Holland (D)."; }
+        else if (qNum === 10) { statement = "Tea lost favour to other drinks."; detail = "Paragraph G: 'Tea remained popular in France for only about fifty years, being replaced by wine, chocolate, and exotic coffees' → France (E)."; }
+        else if (qNum === 11) { statement = "Special buildings were constructed in which to drink tea."; detail = "Paragraph C: 'prompted the creation of a particular form of architecture for tea house' in Japan → Japan (B)."; }
+        else if (qNum === 12) { statement = "Animals were involved in importing tea."; detail = "Paragraph H: caravans of 200-300 camels used to transport tea to Russia → Russia (G)."; }
+        else if (qNum === 13) { statement = "A ruler's specialist knowledge led to an interest in tea."; detail = "Paragraph A: Emperor Shen Nung, a scientist and ruler, discovered tea and found it refreshing → China (A)."; }
+        const selectedName = countryOptions.find(c => c.code === selectedCode)?.name || "none";
+        const correctName = countryOptions.find(c => c.code === correctCode)?.name;
+        return `<strong>${selectedCode === correctCode ? '✅ Correct' : '❌ Incorrect'}</strong><br>Statement: ${statement}<br>Your choice: ${selectedCode} (${selectedName})<br>Correct: ${correctCode} (${correctName})<br><br>📖 ${detail}`;
+    }
+
+    // ----- Drag & Drop Logic -----
+    function onDragStart(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) {
+            dragHeadingId = card.getAttribute('data-heading-id');
+            e.dataTransfer.setData("text/plain", dragHeadingId);
+            card.classList.add('dragging');
+            return;
+        }
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot && dropSlot.classList.contains('filled')) {
+            const paraId = dropSlot.getAttribute('data-para');
+            const headingId = user[`q${paraId}`];
+            if (headingId) {
+                dragHeadingId = headingId;
+                e.dataTransfer.setData("text/plain", headingId);
+                e.target.classList.add('dragging');
+            }
+        }
+    }
+    function onDragEnd(e) {
+        const card = e.target.closest('.heading-drag');
+        if (card) card.classList.remove('dragging');
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) dropSlot.classList.remove('dragging');
+        dragHeadingId = null;
+    }
+    function onDragOver(e) { e.preventDefault(); const slot = e.target.closest('.drop-slot-passage'); if(slot) slot.classList.add('drag-over'); }
+    function onDragLeave(e) { const slot = e.target.closest('.drop-slot-passage'); if(slot) slot.classList.remove('drag-over'); }
+    function onDrop(e) {
+        e.preventDefault();
+        const dropSlot = e.target.closest('.drop-slot-passage');
+        if (dropSlot) {
+            dropSlot.classList.remove('drag-over');
+            const newHeadingId = dragHeadingId || e.dataTransfer.getData("text/plain");
+            if (!newHeadingId) return;
+            const paraId = dropSlot.getAttribute('data-para');
+            const oldHeading = user[`q${paraId}`];
+            if (oldHeading === newHeadingId) return;
+            // if old heading exists, return the card to heading container
+            if (oldHeading && oldHeading !== "") {
+                addHeadingCardToList(oldHeading);
+            }
+            // remove dragged card from container if it's from heading list
+            const draggedCard = document.querySelector(`.heading-drag[data-heading-id="${newHeadingId}"]`);
+            if (draggedCard && draggedCard.parentNode) draggedCard.remove();
+            user[`q${paraId}`] = newHeadingId;
+            const fullText = getHeadingText(newHeadingId);
+            dropSlot.innerHTML = fullText;
+            dropSlot.classList.add('filled');
+            dropSlot.setAttribute('draggable', 'true');
+            return;
+        }
+        // drop onto headings container to remove mapping
+        const container = e.target.closest('#drag-headings-container');
+        if (container) {
+            const headingId = dragHeadingId || e.dataTransfer.getData("text/plain");
+            if (!headingId) return;
+            let paraToClear = null;
+            for (let i = 1; i <= 8; i++) {
+                if (user[`q${i}`] === headingId) { paraToClear = i; break; }
+            }
+            if (paraToClear) {
+                user[`q${paraToClear}`] = "";
+                const slot = document.getElementById(`drop-${paraToClear}`);
+                if (slot) { slot.innerHTML = `<strong>${String.fromCharCode(64+paraToClear)}</strong>`; slot.classList.remove('filled'); slot.setAttribute('draggable', 'false'); }
+                addHeadingCardToList(headingId);
+            }
+        }
+    }
+    
+    function addHeadingCardToList(headingId) {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        if (container.querySelector(`.heading-drag[data-heading-id="${headingId}"]`)) return;
+        const headingData = headingList.find(h => h.id === headingId);
+        if (!headingData) return;
+        const card = document.createElement('div');
+        card.className = 'heading-drag';
+        card.setAttribute('draggable', 'true');
+        card.setAttribute('data-heading-id', headingId);
+        card.textContent = headingData.text;
+        card.addEventListener('dragstart', onDragStart);
+        card.addEventListener('dragend', onDragEnd);
+        container.appendChild(card);
+    }
+    
+    function rebuildHeadingsContainer() {
+        const container = document.getElementById('drag-headings-container');
+        if (!container) return;
+        container.innerHTML = '';
+        const usedHeadings = [];
+        for (let i = 1; i <= 8; i++) if (user[`q${i}`]) usedHeadings.push(user[`q${i}`]);
+        headingList.forEach(h => {
+            if (!usedHeadings.includes(h.id)) {
+                const card = document.createElement('div');
+                card.className = 'heading-drag';
+                card.setAttribute('draggable', 'true');
+                card.setAttribute('data-heading-id', h.id);
+                card.textContent = h.text;
+                card.addEventListener('dragstart', onDragStart);
+                card.addEventListener('dragend', onDragEnd);
+                container.appendChild(card);
+            }
+        });
+    }
+
+    // Render main quiz interface
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+        let headingsHtml = `<div class="quiz-card"><div class="section-title">📌 Questions 1–8 (Matching Headings)</div><div style="margin-bottom:8px; font-size:0.7rem;"><i class="fas fa-hand-pointer"></i> Drag headings onto paragraph drop zones. Drag from a paragraph back to the list to remove.</div><div class="headings-container" id="drag-headings-container"></div></div>`;
+        
+        // Country matching section (9-13)
+        let countryHtml = `<div class="quiz-card"><div class="section-title">🌍 Questions 9–13 (Matching Countries)</div>
+        <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+            Look at the following statements and the list of countries below.<br>
+            Match each statement with the correct country, <strong>A-G</strong>.<br>
+            Write the correct letter in boxes 9-13.<br><br>
+            <strong>List of Countries</strong><br>
+            A — China &nbsp;&nbsp; B — Japan &nbsp;&nbsp; C — Portugal &nbsp;&nbsp; D — Holland &nbsp;&nbsp; E — France &nbsp;&nbsp; F — England &nbsp;&nbsp; G — Russia
+        </div>`;
+        const statements = [
+            "9 Claims that tea might be harmful and failed to affect its popularity.",
+            "10 Tea lost favour to other drinks.",
+            "11 Special buildings were constructed in which to drink tea.",
+            "12 Animals were involved in importing tea.",
+            "13 A ruler's specialist knowledge led to an interest in tea."
+        ];
+        for (let i = 0; i < statements.length; i++) {
+            const qNum = 9 + i;
+            countryHtml += `<div class="people-match-item">
+                <div class="people-statement"><strong>${statements[i]}</strong></div>
+                <select class="people-select" data-q="${qNum}" id="country-${qNum}" ${submitted ? 'disabled' : ''}>
+                    <option value="">-- Select country --</option>`;
+            countryOptions.forEach(opt => {
+                countryHtml += `<option value="${opt.code}" ${user[`q${qNum}`] === opt.code ? 'selected' : ''}>${opt.code}. ${opt.name}</option>`;
+            });
+            countryHtml += `</select></div><div id="exp-country-${qNum}" class="explanation-box"></div>`;
+        }
+        countryHtml += `</div>`;
+        
+        container.innerHTML = headingsHtml + countryHtml + `<button id="submitBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        rebuildHeadingsContainer();
+        // update drop slots
+        for (let i = 1; i <= 8; i++) {
+            const slot = document.getElementById(`drop-${i}`);
+            if (slot) {
+                if (user[`q${i}`]) {
+                    const fullText = getHeadingText(user[`q${i}`]);
+                    slot.innerHTML = fullText;
+                    slot.classList.add('filled');
+                    slot.setAttribute('draggable', 'true');
+                } else {
+                    const paraLetter = String.fromCharCode(64 + i);
+                    slot.innerHTML = `<strong>${paraLetter}</strong>`;
+                    slot.classList.remove('filled');
+                    slot.setAttribute('draggable', 'false');
+                }
+            }
+        }
+        document.querySelectorAll('.drop-slot-passage').forEach(slot => {
+            slot.removeEventListener('dragover', onDragOver);
+            slot.removeEventListener('dragleave', onDragLeave);
+            slot.removeEventListener('drop', onDrop);
+            slot.removeEventListener('dragstart', onDragStart);
+            slot.removeEventListener('dragend', onDragEnd);
+            slot.addEventListener('dragover', onDragOver);
+            slot.addEventListener('dragleave', onDragLeave);
+            slot.addEventListener('drop', onDrop);
+            slot.addEventListener('dragstart', onDragStart);
+            slot.addEventListener('dragend', onDragEnd);
+        });
+        const headingsContainer = document.getElementById('drag-headings-container');
+        if (headingsContainer) {
+            headingsContainer.addEventListener('dragover', (e) => e.preventDefault());
+            headingsContainer.addEventListener('drop', onDrop);
+        }
+        if (!submitted) {
+            for (let i = 9; i <= 13; i++) {
+                const sel = document.getElementById(`country-${i}`);
+                if (sel) sel.addEventListener('change', (e) => { user[`q${i}`] = e.target.value; });
+            }
+            document.getElementById('submitBtn')?.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz();
+        }
+    }
+    
+    function evaluateQuiz() {
+        submitted = true;
+        let totalScore = 0;
+        // headings 1-8
+        for (let i = 1; i <= 8; i++) {
+            const correct = correctHeadingMap[`q${i}`];
+            const isOk = (user[`q${i}`] === correct);
+            if (isOk) totalScore++;
+            let expDiv = document.getElementById(`exp-heading-${i}`);
+            if (!expDiv) {
+                expDiv = document.createElement('div');
+                expDiv.id = `exp-heading-${i}`;
+                expDiv.className = 'explanation-box';
+                const parent = document.getElementById(`drop-${i}`)?.parentElement?.parentElement;
+                if (parent) parent.appendChild(expDiv);
+            }
+            expDiv.innerHTML = getHeadingExplanation(i, user[`q${i}`]);
+            expDiv.classList.add('show');
+        }
+        // country 9-13
+        for (let i = 9; i <= 13; i++) {
+            const isOk = (user[`q${i}`] === correctCountryMap[`q${i}`]);
+            if (isOk) totalScore++;
+            const expDiv = document.getElementById(`exp-country-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getCountryExplanation(i, user[`q${i}`]);
+                expDiv.classList.add('show');
+            }
+        }
+        document.getElementById('scoreDisplay').innerText = `${totalScore} / 13`;
+        // disable all interactive elements
+        document.querySelectorAll('select, .heading-drag, .drop-slot-passage').forEach(el => { if (el.id !== 'resetQuizBtn') el.disabled = true; });
+        document.querySelectorAll('.heading-drag').forEach(el => el.setAttribute('draggable', 'false'));
+        document.querySelectorAll('.drop-slot-passage').forEach(el => el.setAttribute('draggable', 'false'));
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+    
+    function resetAll() {
+        user = { q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:"" };
+        submitted = false;
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        // reset drop slots display
+        for (let i=1; i<=8; i++) {
+            const slot = document.getElementById(`drop-${i}`);
+            if(slot) { slot.innerHTML = `<strong>${String.fromCharCode(64+i)}</strong>`; slot.classList.remove('filled'); slot.setAttribute('draggable', 'false'); }
+        }
+        // clear any explanation boxes
+        document.querySelectorAll('.explanation-box').forEach(box => box.classList.remove('show'));
+    }
+    
+    document.getElementById('resetQuizBtn')?.addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
